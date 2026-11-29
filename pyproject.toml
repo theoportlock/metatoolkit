@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]   # `license = "MIT"` (SPDX string) needs setuptools>=77
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,12 +11,11 @@ authors = [
 description = "A set of scripts for biological data analysis"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "MIT" }
+license = "MIT"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
@@ -41,7 +40,26 @@ dependencies = [
     "lifelines",
     "statsmodels",
     "upsetplot",
+    "sympy",
+    "interpret",
+    "typer",
+    "workforce",
 ]
+
+[project.optional-dependencies]
+full = [
+    "adjustText",
+    "anndata",
+    "igraph",
+    "imbalanced-learn",
+    "mofapy2",
+    "mofax",
+    "muon",
+    "scanpy",
+]
+
+[project.scripts]
+mtk = "metatoolkit.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/theoportlock/metatoolkit"
