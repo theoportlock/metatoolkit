@@ -87,7 +87,7 @@ def main():
             elif j == 1:
                 sheet_name = "Glossary"
             else:
-                sheet_name = os.path.splitext(os.path.basename(table_path))[0]
+                sheet_name = f"TableS{j - 1}"
 
             df.to_excel(writer, sheet_name=sheet_name)
 
