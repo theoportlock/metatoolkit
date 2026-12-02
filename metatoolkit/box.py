@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from pathlib import Path
 import seaborn as sns
+import sys
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description='Produces a Boxplot of a given dataset')
@@ -13,6 +14,10 @@ def parse_arguments():
     parser.add_argument('-x', help='Column name for x-axis')
     parser.add_argument('-y', help='Column name for y-axis')
     parser.add_argument('--hue', help='Column name for hue grouping')
+    parser.add_argument(
+        '--hue-order',
+        help='Comma-separated order of hue categories (e.g. placebo,treatment)'
+    )
     parser.add_argument(
         '--order',
         help='Comma-separated order of categories for x-axis (or y-axis if horizontal)'
@@ -77,7 +82,8 @@ def merge_meta(df, meta_paths):
         df = df.join(mdf, how='inner')
     return df
 
-def plot_box(df, x, y, hue, figsize, horizontal=False, order=None, row=None, col=None, sharey=True, palette='pastel', linewidth=0.4):
+def plot_box(df, x, y, hue, figsize, horizontal=False, order=None, row=None, col=None,
+             sharey=True, palette='pastel', hue_order=None):
     df = df.reset_index()
 
     # swap x/y if horizontal
@@ -89,9 +95,30 @@ def plot_box(df, x, y, hue, figsize, horizontal=False, order=None, row=None, col
     x_col = x or df.columns[0]
     y_col = y or df.columns[1]
 
-    # Lock the hue order globally so missing variables in subplots don't shift colors
+    # Lock the hue order globally so missing variables in subplots don't shift colors.
+    # Use the user-supplied order if given, otherwise order of first appearance.
     if hue:
-        hue_order_list = df[hue].dropna().drop_duplicates().tolist()
+        present = df[hue].dropna().drop_duplicates().tolist()
+        if hue_order:
+            # Match the comma-separated strings to the real values in the column
+            # (compared as text, so numeric hue columns such as 0/1 also work)
+            lookup = {str(v): v for v in present}
+            requested = [h.strip() for h in hue_order.split(",")]
+            missing = [h for h in requested if h not in lookup]
+            if missing:
+                sys.exit(
+                    f"error: --hue-order value(s) {missing} not found in column "
+                    f"'{hue}'. Values present: {sorted(lookup)}"
+                )
+            hue_order_list = [lookup[h] for h in requested]
+            omitted = [str(v) for v in present if v not in hue_order_list]
+            if omitted:
+                print(
+                    f"warning: '{hue}' values not in --hue-order will be omitted: {omitted}",
+                    file=sys.stderr
+                )
+        else:
+            hue_order_list = present
     else:
         hue_order_list = None
 
@@ -215,7 +242,7 @@ def main():
         col=args.col,
         sharey=sharey_val,
         palette=args.palette,
-        linewidth=args.linewidth
+        hue_order=args.hue_order
     )
 
     # handle log scaling across all facet axes
