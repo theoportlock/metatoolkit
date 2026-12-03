@@ -46,12 +46,6 @@ def parse_arguments():
     )
     parser.add_argument('--ymin', type=float, help='Minimum value for y-axis')
     parser.add_argument('--ymax', type=float, help='Maximum value for y-axis')
-    parser.add_argument(
-        '--linewidth',
-        type=float,
-        default=0.4,
-        help='Line width used for boxes, whiskers, medians, caps, axis spines and ticks (default: 0.4)'
-    )
 
     # Faceting arguments
     parser.add_argument('--row', help='Column name to facet across rows')
@@ -135,23 +129,34 @@ def plot_box(df, x, y, hue, figsize, horizontal=False, order=None, row=None, col
         aspect=aspect
     )
 
-    # Every line element gets the same explicit width
-    g.map_dataframe(
-        sns.boxplot,
+    # Box, whisker, median and cap lines use the same width as the axis spines
+    # (axes.linewidth from matplotlibrc), so the two always match
+    lw = plt.rcParams['axes.linewidth']
+
+    # Categorical axis is y when horizontal (x/y were swapped above)
+    cat_col = y_col if horizontal else x_col
+
+    box_kwargs = dict(
         x=x_col,
         y=y_col,
-        hue=hue,
         order=order_list,
-        hue_order=hue_order_list,  # Enforce consistent colors
         palette=palette,
         showfliers=False,
         showcaps=False,
-        linewidth=linewidth,
-        boxprops={'edgecolor': 'black', 'linewidth': linewidth},
-        whiskerprops={'color': 'black', 'linewidth': linewidth},
-        medianprops={'color': 'black', 'linewidth': linewidth},
-        capprops={'color': 'black', 'linewidth': linewidth}
+        linewidth=lw,
+        boxprops={'edgecolor': 'black', 'linewidth': lw},
+        whiskerprops={'color': 'black', 'linewidth': lw},
+        medianprops={'color': 'black', 'linewidth': lw},
+        capprops={'color': 'black', 'linewidth': lw}
     )
+
+    if hue:
+        box_kwargs.update(hue=hue, hue_order=hue_order_list)  # Enforce consistent colors
+    else:
+        # Colour by the category itself rather than passing palette without hue
+        box_kwargs.update(hue=cat_col, hue_order=order_list, legend=False)
+
+    g.map_dataframe(sns.boxplot, **box_kwargs)
 
     # Setup Stripplot arguments dynamically to avoid Seaborn Warnings
     strip_kwargs = {
@@ -186,13 +191,6 @@ def plot_box(df, x, y, hue, figsize, horizontal=False, order=None, row=None, col
         g.add_legend()
 
     return g
-
-def apply_linewidth(g, linewidth):
-    """Make axis spines and tick marks the same thickness as the box/whisker lines."""
-    for ax in g.axes.flat:
-        for spine in ax.spines.values():
-            spine.set_linewidth(linewidth)
-        ax.tick_params(axis='both', which='both', width=linewidth)
 
 def save_plots(filename, show):
     filename = Path(filename)
@@ -260,9 +258,6 @@ def main():
     else:
         if args.ymin is not None or args.ymax is not None:
             g.set(ylim=(args.ymin, args.ymax))
-
-    # unify spine/tick thickness (after log scaling so minor ticks are covered too)
-    apply_linewidth(g, args.linewidth)
 
     plt.tight_layout()
 
