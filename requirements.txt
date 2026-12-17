@@ -23,4 +23,3 @@ sklearn_som
 statsmodels
 sympy
 upsetplot
-
