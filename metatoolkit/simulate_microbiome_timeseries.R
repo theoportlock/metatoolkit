@@ -7,16 +7,59 @@
 #   metadata.tsv      one row per sample (subject, arm, week, covariates)
 #   spiked_truth.tsv  ground truth: spiked features, property, effect size
 #
-# Run with:  Rscript simulate_microbiome_timeseries.R
+# Run with:  Rscript simulate_microbiome_timeseries.R [--out_dir DIR] [--n_per_arm N]
+#                                                     [--weeks 0,2,4,...] [--seed N]
 
 suppressPackageStartupMessages(library(SparseDOSSA2))
 
+## ---- command-line arguments ------------------------------------------------
+usage <- "Usage: Rscript simulate_microbiome_timeseries.R [options]
+
+Options:
+  --out_dir DIR      output directory (created if missing)  [default: simdata]
+  --n_per_arm N      subjects per arm                        [default: 50]
+  --weeks W1,W2,...  sampling weeks, comma-separated         [default: 0,2,4,6,8,10,12]
+  --seed N           random seed                             [default: 1]
+  -h, --help         show this message
+
+Both '--out_dir DIR' and '--out_dir=DIR' are accepted."
+
+parse_args <- function(args) {
+  opts <- list(out_dir = "simdata", n_per_arm = "50",
+               weeks = "0,2,4,6,8,10,12", seed = "1")
+  i <- 1
+  while (i <= length(args)) {
+    a <- args[i]
+    if (a %in% c("-h", "--help")) { cat(usage, "\n"); quit(status = 0) }
+    if (!startsWith(a, "--")) stop("Unexpected argument '", a, "'\n\n", usage, call. = FALSE)
+    key <- sub("^--", "", a)
+    if (grepl("=", key, fixed = TRUE)) {
+      val <- sub("^[^=]*=", "", key)
+      key <- sub("=.*$", "", key)
+    } else {
+      i <- i + 1
+      if (i > length(args)) stop("Missing value for --", key, call. = FALSE)
+      val <- args[i]
+    }
+    key <- gsub("-", "_", key, fixed = TRUE)
+    if (!key %in% names(opts)) stop("Unknown option '--", key, "'\n\n", usage, call. = FALSE)
+    opts[[key]] <- val
+    i <- i + 1
+  }
+  opts
+}
+
+opts      <- parse_args(commandArgs(trailingOnly = TRUE))
+out_dir   <- opts$out_dir
+n_per_arm <- as.integer(opts$n_per_arm)
+weeks     <- as.numeric(strsplit(opts$weeks, ",", fixed = TRUE)[[1]])
+seed      <- as.integer(opts$seed)
+stopifnot(!is.na(n_per_arm), n_per_arm >= 1,
+          !anyNA(weeks), length(weeks) >= 2, max(weeks) > 0,
+          !is.na(seed))
+
 ## ---- parameters ------------------------------------------------------------
-seed              <- 1
-out_dir           <- "simdata"
 template          <- "Stool"   # built-in template, or a fit from fit_SparseDOSSA2()
-n_per_arm         <- 20
-weeks             <- c(0, 2, 4, 8, 12)
 median_read_depth <- 50000
 
 # Treatment x time effects (zero at baseline, grow linearly to full size at last week)
@@ -35,8 +78,9 @@ dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## ---- metadata --------------------------------------------------------------
 n_subj <- 2 * n_per_arm
+id_width <- max(3, nchar(n_subj))
 subjects <- data.frame(
-  subject_id = sprintf("S%03d", seq_len(n_subj)),
+  subject_id = paste0("S", formatC(seq_len(n_subj), width = id_width, flag = "0")),
   arm        = rep(c("control", "treatment"), each = n_per_arm),
   age        = round(rnorm(n_subj, mean = 35, sd = 8)),
   sex        = sample(c("F", "M"), n_subj, replace = TRUE),
@@ -143,3 +187,4 @@ chk <- data.frame(
 cat("\nWeek", last, "control vs treatment for treatment x time features:\n")
 print(chk, digits = 3)
 cat("\nWrote:", normalizePath(out_dir), "\n")
+

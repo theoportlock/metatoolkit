@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d12" for="edge" attr.name="status" attr.type="string" />
+  <key id="d11" for="edge" attr.name="edge_type" attr.type="string" />
+  <key id="d10" for="edge" attr.name="id" attr.type="string" />
+  <key id="d9" for="node" attr.name="error_code" attr.type="string" />
+  <key id="d8" for="node" attr.name="pid" attr.type="string" />
+  <key id="d7" for="node" attr.name="stderr" attr.type="string" />
+  <key id="d6" for="node" attr.name="stdout" attr.type="string" />
+  <key id="d5" for="node" attr.name="command" attr.type="string" />
+  <key id="d4" for="node" attr.name="status" attr.type="string" />
+  <key id="d3" for="node" attr.name="y" attr.type="string" />
+  <key id="d2" for="node" attr.name="x" attr.type="string" />
+  <key id="d1" for="node" attr.name="label" attr.type="string" />
+  <key id="d0" for="graph" attr.name="wrapper" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="833398ed-2674-4501-b8cb-9d532142bf3e">
+      <data key="d1">mtk simulate_microbiome_timeseries.R \
+  --n_per_arm 100 \
+  --seed 42 \
+  --weeks 0,4,8,12 \
+  --out_dir $OUT/data</data>
+      <data key="d2">40.0575823255777</data>
+      <data key="d3">86.8905954743023</data>
+      <data key="d4">ran</data>
+      <data key="d5">cd ~/metatoolkit
+OUT=/home/tpor598/metatoolkit/results \
+bash -c 'set -e &amp;&amp; . env.sh &amp;&amp; mtk simulate_microbiome_timeseries.R \
+  --n_per_arm 100 \
+  --seed 42 \
+  --weeks 0,4,8,12 \
+  --out_dir $OUT/data' </data>
+      <data key="d6">
+Week 12 control vs treatment for treatment x time features:
+                                                                                                                                                          feature
+1                                           k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_fragilis
+2                                   k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Porphyromonadaceae|g__Odoribacter|s__Odoribacter_splanchnicus
+3                                                  k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__Alistipes|s__Alistipes_shahii
+4                                             k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__Alistipes|s__Alistipes_onderdonkii
+5                               k__Bacteria|p__Firmicutes|c__Erysipelotrichia|o__Erysipelotrichales|f__Erysipelotrichaceae|g__Holdemania|s__Holdemania_filiformis
+6                                        k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_salivarius
+7                    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Lachnospiraceae_noname|s__Lachnospiraceae_bacterium_2_1_58FAA
+8                                              k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__Alistipes|s__Alistipes_finegoldii
+9                         k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Bifidobacteriales|f__Bifidobacteriaceae|g__Bifidobacterium|s__Bifidobacterium_longum
+10                                                  k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Roseburia|s__Roseburia_hominis
+11                                    k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_parasanguinis
+12                                               k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Clostridiaceae|g__Clostridium|s__Clostridium_bolteae
+13                                k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Porphyromonadaceae|g__Parabacteroides|s__Parabacteroides_merdae
+14                                          k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_vulgatus
+15                         k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Ruminococcaceae_noname|s__Ruminococcaceae_bacterium_D16
+16                                           k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Ruminococcus|s__Ruminococcus_lactaris
+17                                      k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_massiliensis
+18                                           k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__Alistipes|s__Alistipes_senegalensis
+19                                  k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_cellulosilyticus
+20                                             k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Anaerostipes|s__Anaerostipes_hadrus
+21                                                k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Clostridiaceae|g__Clostridium|s__Clostridium_leptum
+22 k__Bacteria|p__Proteobacteria|c__Betaproteobacteria|o__Burkholderiales|f__Burkholderiales_noname|g__Burkholderiales_noname|s__Burkholderiales_bacterium_1_1_47
+23                   k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Lachnospiraceae_noname|s__Lachnospiraceae_bacterium_5_1_63FAA
+24                                            k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_caccae
+25                                     k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Anaerotruncus|s__Anaerotruncus_unclassified
+26                   k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Lachnospiraceae_noname|s__Lachnospiraceae_bacterium_7_1_58FAA
+27                                      k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Ruminococcus|s__Ruminococcus_sp_5_1_39BFAA
+28                            k__Bacteria|p__Proteobacteria|c__Betaproteobacteria|o__Burkholderiales|f__Sutterellaceae|g__Sutterella|s__Sutterella_wadsworthensis
+29                            k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Coriobacteriales|f__Coriobacteriaceae|g__Eggerthella|s__Eggerthella_unclassified
+30                                   k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Clostridiales_noname|g__Flavonifractor|s__Flavonifractor_plautii
+31                                                k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Clostridiaceae|g__Clostridium|s__Clostridium_leptum
+32 k__Bacteria|p__Proteobacteria|c__Betaproteobacteria|o__Burkholderiales|f__Burkholderiales_noname|g__Burkholderiales_noname|s__Burkholderiales_bacterium_1_1_47
+33                   k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Lachnospiraceae_noname|s__Lachnospiraceae_bacterium_5_1_63FAA
+34                                            k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_caccae
+35                                     k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Anaerotruncus|s__Anaerotruncus_unclassified
+36                   k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Lachnospiraceae_noname|s__Lachnospiraceae_bacterium_7_1_58FAA
+37                                      k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Ruminococcus|s__Ruminococcus_sp_5_1_39BFAA
+38                            k__Bacteria|p__Proteobacteria|c__Betaproteobacteria|o__Burkholderiales|f__Sutterellaceae|g__Sutterella|s__Sutterella_wadsworthensis
+39                            k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Coriobacteriales|f__Coriobacteriaceae|g__Eggerthella|s__Eggerthella_unclassified
+40                                   k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Clostridiales_noname|g__Flavonifractor|s__Flavonifractor_plautii
+     property effect_size prev_ctrl prev_trt rel_ctrl  rel_trt
+1   abundance         1.5      0.54     0.57 1.54e-02 4.17e-02
+2   abundance        -1.5      0.73     0.71 1.19e-02 1.92e-03
+3   abundance         1.5      0.72     0.73 3.28e-02 6.62e-02
+4   abundance        -1.5      0.70     0.55 8.34e-03 3.70e-03
+5   abundance         1.5      0.59     0.52 3.23e-04 5.59e-04
+6   abundance        -1.5      0.44     0.27 6.95e-05 5.77e-05
+7   abundance         1.5      0.31     0.37 9.09e-05 2.77e-04
+8   abundance        -1.5      0.74     0.66 5.25e-03 9.04e-04
+9   abundance         1.5      0.64     0.66 1.56e-03 4.61e-03
+10  abundance        -1.5      0.71     0.60 1.23e-03 2.95e-04
+11 prevalence         2.0      0.39     0.63 6.90e-05 1.81e-04
+12 prevalence        -2.0      0.41     0.10 5.14e-04 2.31e-05
+13 prevalence         2.0      0.62     0.89 5.30e-02 5.94e-02
+14 prevalence        -2.0      0.92     0.59 6.54e-02 2.32e-02
+15 prevalence         2.0      0.22     0.53 2.44e-04 2.82e-04
+16 prevalence        -2.0      0.44     0.08 1.27e-03 1.64e-03
+17 prevalence         2.0      0.34     0.72 2.45e-02 4.90e-02
+18 prevalence        -2.0      0.37     0.09 8.19e-04 3.59e-05
+19 prevalence         2.0      0.44     0.86 3.19e-02 1.83e-02
+20 prevalence        -2.0      0.34     0.09 4.67e-05 7.22e-06
+21  abundance         1.5      0.72     0.87 1.27e-03 1.01e-02
+22  abundance        -1.5      0.57     0.15 2.25e-03 9.51e-05
+23  abundance         1.5      0.42     0.76 5.59e-04 3.59e-04
+24  abundance        -1.5      0.50     0.15 3.67e-02 1.56e-03
+25  abundance         1.5      0.51     0.84 1.80e-04 9.21e-04
+26  abundance        -1.5      0.82     0.42 6.40e-04 5.01e-05
+27  abundance         1.5      0.35     0.77 1.25e-03 1.12e-02
+28  abundance        -1.5      0.46     0.07 1.77e-02 8.84e-04
+29  abundance         1.5      0.43     0.80 1.76e-04 1.70e-03
+30  abundance        -1.5      0.51     0.10 5.63e-04 6.47e-06
+31 prevalence         2.0      0.72     0.87 1.27e-03 1.01e-02
+32 prevalence        -2.0      0.57     0.15 2.25e-03 9.51e-05
+33 prevalence         2.0      0.42     0.76 5.59e-04 3.59e-04
+34 prevalence        -2.0      0.50     0.15 3.67e-02 1.56e-03
+35 prevalence         2.0      0.51     0.84 1.80e-04 9.21e-04
+36 prevalence        -2.0      0.82     0.42 6.40e-04 5.01e-05
+37 prevalence         2.0      0.35     0.77 1.25e-03 1.12e-02
+38 prevalence        -2.0      0.46     0.07 1.77e-02 8.84e-04
+39 prevalence         2.0      0.43     0.80 1.76e-04 1.70e-03
+40 prevalence        -2.0      0.51     0.10 5.63e-04 6.47e-06
+
+Wrote: /home/tpor598/metatoolkit/results/data 
+</data>
+      <data key="d7">new_features is FALSE, adopt per-feature parameters from template (n_feature will be ignored)...
+Generating null absolute abundance matrix...
+Spiking in metadata association...
+spike_metadata is provided as a data.frame; will use for simulating metadata association (metadata_effect_size and perc_feature_spiked_metadata will be ignored)...
+Generating feature abundances with spiked-in metadata associations...
+Generating count matrix...
+</data>
+      <data key="d8">15137</data>
+      <data key="d9">0</data>
+    </node>
+    <node id="93a945e0-ea7d-4b8a-ae91-618275615e4b">
+      <data key="d1">mtk box.py \
+  $OUT/data/species.tsv \
+  -x week \
+  -y Alistipes_putredinis \
+  --hue arm \
+  --logy \
+  --meta $OUT/data/metadata.tsv \
+  --ymin 0.00001 \
+  -o $OUT/Alistipes_box.svg</data>
+      <data key="d2">1092.5066304104494</data>
+      <data key="d3">-111.53211042056495</data>
+      <data key="d4">ran</data>
+      <data key="d5">cd ~/metatoolkit
+OUT=/home/tpor598/metatoolkit/results \
+bash -c 'set -e &amp;&amp; . env.sh &amp;&amp; mtk box.py \
+  $OUT/data/species.tsv \
+  -x week \
+  -y Alistipes_putredinis \
+  --hue arm \
+  --logy \
+  --meta $OUT/data/metadata.tsv \
+  --ymin 0.00001 \
+  -o $OUT/Alistipes_box.svg' </data>
+      <data key="d6" />
+      <data key="d7" />
+      <data key="d8">15253</data>
+      <data key="d9">0</data>
+    </node>
+    <node id="6caac1ef-f9ed-4730-b64b-7de52de5cc30">
+      <data key="d1">mtk transpose.py \
+  $OUT/data/relabundance.tsv \
+  -o $OUT/data/taxo.tsv</data>
+      <data key="d2">450.6987064912034</data>
+      <data key="d3">106.3255066838298</data>
+      <data key="d4">ran</data>
+      <data key="d5">cd ~/metatoolkit
+OUT=/home/tpor598/metatoolkit/results \
+bash -c 'set -e &amp;&amp; . env.sh &amp;&amp; mtk transpose.py \
+  $OUT/data/relabundance.tsv \
+  -o $OUT/data/taxo.tsv' </data>
+      <data key="d6">Transposed file saved to: /home/tpor598/metatoolkit/results/data/taxo.tsv
+</data>
+      <data key="d7" />
+      <data key="d8">15186</data>
+      <data key="d9">0</data>
+    </node>
+    <node id="33d749b0-def5-4f38-a5eb-c2371cce77c9">
+      <data key="d1">mtk extract_taxa.py \
+  $OUT/data/taxo.tsv \
+  -l 's__' \
+  -o $OUT/data/species.tsv</data>
+      <data key="d2">790.2411817850124</data>
+      <data key="d3">97.95348620375287</data>
+      <data key="d4">ran</data>
+      <data key="d5">cd ~/metatoolkit
+OUT=/home/tpor598/metatoolkit/results \
+bash -c 'set -e &amp;&amp; . env.sh &amp;&amp; mtk extract_taxa.py \
+  $OUT/data/taxo.tsv \
+  -l '\''s__'\'' \
+  -o $OUT/data/species.tsv' </data>
+      <data key="d6">Saved: /home/tpor598/metatoolkit/results/data/species.tsv
+</data>
+      <data key="d7" />
+      <data key="d8">15219</data>
+      <data key="d9">0</data>
+    </node>
+    <edge source="833398ed-2674-4501-b8cb-9d532142bf3e" target="6caac1ef-f9ed-4730-b64b-7de52de5cc30">
+      <data key="d10">eaef8591-849f-4463-91ea-3c96cdca7063</data>
+      <data key="d11">blocking</data>
+      <data key="d12" />
+    </edge>
+    <edge source="6caac1ef-f9ed-4730-b64b-7de52de5cc30" target="33d749b0-def5-4f38-a5eb-c2371cce77c9">
+      <data key="d10">99a5dc70-59d2-4bf1-a600-2b8bd3cd8108</data>
+      <data key="d11">blocking</data>
+      <data key="d12" />
+    </edge>
+    <edge source="33d749b0-def5-4f38-a5eb-c2371cce77c9" target="93a945e0-ea7d-4b8a-ae91-618275615e4b">
+      <data key="d10">567eaebb-ce27-411a-97fa-9511a99f3fb8</data>
+      <data key="d11">blocking</data>
+      <data key="d12" />
+    </edge>
+    <data key="d0">cd ~/metatoolkit
+OUT=/home/tpor598/metatoolkit/results \
+bash -c 'set -e &amp;&amp; . env.sh &amp;&amp; {}' </data>
+  </graph>
+</graphml>
