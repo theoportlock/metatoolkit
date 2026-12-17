@@ -2,6 +2,7 @@
 results/
 data/
 .R*
+simdata/
 
 
 # Byte-compiled / optimized / DLL files
