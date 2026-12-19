@@ -34,13 +34,7 @@ AGG_MAP = {
 # Core grouping logic
 # -------------------------
 def group(df, group_by=None, funcs=None):
-    """
-    Group and aggregate a data table.
-
-    If group_by is None:
-        -> all rows are treated as a single group ("all")
-    """
-
+    """Group and aggregate. If group_by is None, all rows form one group ("all")."""
     if not funcs:
         raise ValueError("At least one aggregation function must be provided")
 
@@ -51,53 +45,25 @@ def group(df, group_by=None, funcs=None):
     want_count = "count" in funcs
     agg_funcs = [AGG_MAP[f] for f in funcs if f != "count"]
 
-    # ---- numeric columns only ----
-    value_cols = df.select_dtypes(include="number").columns
-
-    # ---- perform grouping ----
-    if not group_by:
-        # Global aggregation across all rows
-        agg = df[value_cols].agg(agg_funcs)
-
-        # Flatten to single row with MultiIndex columns
-        grouped = agg.stack().to_frame().T
-
-        grouped.index = ["all"]
+    num = df.select_dtypes(include="number").columns
+    if group_by:
+        gb = df.groupby(group_by)
+        value_cols = [c for c in num if c not in group_by]
     else:
-        grouped = (
-            df
-            .groupby(group_by)[value_cols]
-            .agg(agg_funcs)
-        )
+        gb = df.groupby(lambda _: "all")   # one group containing every row
+        value_cols = list(num)
 
-    # ---- numeric aggregations ----
+    parts = []
     if agg_funcs:
-        if len(value_cols) == 0:
-            raise ValueError(
-                "Numeric aggregation requested but no numeric columns found"
-            )
-
-        grouped = (
-            df
-            .groupby(group_by)[value_cols]
-            .agg(agg_funcs)
-        )
-
-        grouped.columns = [
-            f"{metric}_{func}"
-            for metric, func in grouped.columns
-        ]
-
-    # ---- row count aggregation ----
+        if not value_cols:
+            raise ValueError("Numeric aggregation requested but no numeric columns found")
+        agg = gb[value_cols].agg(agg_funcs)
+        agg.columns = [f"{metric}_{func}" for metric, func in agg.columns]
+        parts.append(agg)
     if want_count:
-        counts = df.groupby(group_by).size().to_frame("count")
+        parts.append(gb.size().to_frame("count"))
 
-        if grouped is None:
-            grouped = counts
-        else:
-            grouped = grouped.join(counts)
-
-    return grouped
+    return pd.concat(parts, axis=1)
 
 # -------------------------
 # Validation & I/O
