@@ -10,6 +10,9 @@ import argparse
 import pandas as pd
 import os
 
+# Temporary column names used to carry each file's original index through a column-based merge
+INDEX_TAGS = {1: '__index_df1__', 2: '__index_df2__'}
+
 
 def load(filepath):
     """Load TSV file from path or from 'results/' subfolder if not a full path."""
@@ -60,9 +63,45 @@ def print_join_stats(stats):
         )
 
 
+def _index_to_column(df, tag, keys):
+    """Move the index into a column so it survives a column-based merge.
+
+    If the index name is itself a join key it keeps its name (so --on <index_name>
+    still works). Otherwise it is renamed to `tag`, so it can never collide with a
+    real column. Returns (df, carrier_column, label), where label is the name to
+    restore on the index afterwards.
+    """
+    df = df.reset_index()
+    label = df.columns[0]
+    if label in keys:
+        return df, label, label
+    return df.rename(columns={label: tag}), tag, label
+
+
+def _restore_index(merged, carriers, labels, keep, suffixes):
+    """Make the kept dataframe's index the index of the merged result.
+
+    The other dataframe's index stays in the output as an ordinary column.
+    """
+    other = 3 - keep
+    merged = merged.set_index(carriers[keep])
+    merged.index.name = labels[keep]
+
+    if carriers[other] == INDEX_TAGS[other]:
+        name = labels[other]
+        if name in merged.columns or name == merged.index.name:
+            name += suffixes[other - 1]
+        merged = merged.rename(columns={INDEX_TAGS[other]: name})
+
+    return merged
+
+
 def join_dataframes(file1, file2, how='inner',
                     on=None, left_on=None, right_on=None,
-                    suffixes=('_x', '_y')):
+                    suffixes=('_x', '_y'), keep_index=1):
+
+    if keep_index not in (1, 2):
+        raise ValueError("keep_index must be 1 (first file) or 2 (second file)")
 
     df1 = load(file1)
     df2 = load(file2)
@@ -74,19 +113,23 @@ def join_dataframes(file1, file2, how='inner',
     # Handle join keys
     if on:
         merge_kwargs['on'] = on
-        df1 = df1.reset_index()
-        df2 = df2.reset_index()
-        use_index = False
     elif left_on and right_on:
         merge_kwargs['left_on'] = left_on
         merge_kwargs['right_on'] = right_on
-        df1 = df1.reset_index()
-        df2 = df2.reset_index()
-        use_index = False
     else:
         merge_kwargs['left_index'] = True
         merge_kwargs['right_index'] = True
-        use_index = True
+
+    use_index = 'left_index' in merge_kwargs
+
+    if not use_index:
+        # Column join: pandas discards the indexes, so carry them through as columns
+        keys1 = set(on or []) | set(left_on or [])
+        keys2 = set(on or []) | set(right_on or [])
+        df1, carrier1, label1 = _index_to_column(df1, INDEX_TAGS[1], keys1)
+        df2, carrier2, label2 = _index_to_column(df2, INDEX_TAGS[2], keys2)
+        carriers = {1: carrier1, 2: carrier2}
+        labels = {1: label1, 2: label2}
 
     merged = pd.merge(df1, df2, **merge_kwargs)
 
@@ -113,9 +156,9 @@ def join_dataframes(file1, file2, how='inner',
     # Clean duplicated columns
     merged = combine_identical_columns(merged, suffixes)
 
-    # Restore index if needed
-    if 'left_index' not in merge_kwargs:
-        merged.set_index(merged.columns[0], inplace=True)
+    # Restore the requested index (index joins already have the join key as index)
+    if not use_index:
+        merged = _restore_index(merged, carriers, labels, keep_index, suffixes)
 
     return merged, stats
 
@@ -133,6 +176,11 @@ def parse_args():
     parser.add_argument('--right_on', help='Right join key(s) (comma-separated).')
     parser.add_argument('--suffixes', default='_x,_y',
                         help='Suffixes for overlapping columns (comma-separated).')
+    parser.add_argument('--keep_index', type=int, choices=[1, 2], default=1,
+                        help='Whose index becomes the output index when joining on columns: '
+                             '1 = first file, 2 = second file. The other index is kept as a '
+                             'column. Has no effect on index joins (no --on/--left_on). '
+                             'Default: 1.')
     parser.add_argument('-q', '--quiet', action='store_true',
                         help='Suppress join summary output.')
     return parser.parse_args()
@@ -151,7 +199,8 @@ def main():
         on=args.on.split(',') if args.on else None,
         left_on=args.left_on.split(',') if args.left_on else None,
         right_on=args.right_on.split(',') if args.right_on else None,
-        suffixes=suffixes
+        suffixes=suffixes,
+        keep_index=args.keep_index
     )
 
     if not args.quiet:
@@ -162,4 +211,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
