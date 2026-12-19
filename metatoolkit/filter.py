@@ -126,7 +126,7 @@ def apply_filters(df, **kw):
     if (queries := kw.get("query")):
         qstr = " & ".join(f"({q})" for q in queries)
         before = len(df)
-        df = df.query(qstr, engine="python")
+        df = df.loc[df.eval(qstr, engine="python")]
         log(f"Query '{qstr}': kept {len(df)}/{before}")
 
     return None if df.empty else df
